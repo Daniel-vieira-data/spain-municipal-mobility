@@ -31,3 +31,11 @@ def test_a_changed_header_is_an_error(spark, tmp_path):
     write_file(tmp_path, swapped)
     with pytest.raises(Exception, match="CSV header does not conform to the schema"):
         read_raw(spark, tmp_path).collect()
+
+
+def test_other_files_in_the_folder_are_ignored(spark, tmp_path):
+    path = write_file(tmp_path, "|".join(COLUMNS))
+    (tmp_path / "README.md").write_text("# Sample\n")
+    path.with_name("20241002_Viajes_municipios.csv.gz.part").write_bytes(b"half a file")
+    # collect() and not count(): count() does not check the headers.
+    assert len(read_raw(spark, tmp_path).collect()) == len(ROWS)
