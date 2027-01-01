@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Downloaded and rebuilt by the pipeline
+data/
+
+# Spark
+spark-warehouse/
+metastore_db/
+derby.log
