@@ -39,8 +39,15 @@ def new_spark() -> SparkSession:
 
 
 def read_raw(spark: SparkSession, path: Path) -> DataFrame:
-    """enforceSchema=False makes Spark fail if the header is not the expected one."""
-    return spark.read.csv(str(path), schema=SCHEMA, sep="|", header=True, enforceSchema=False)
+    """Read only the trip files. Spark fails if a header is not the expected one."""
+    return spark.read.csv(
+        str(path),
+        schema=SCHEMA,
+        sep="|",
+        header=True,
+        enforceSchema=False,
+        pathGlobFilter="*_Viajes_municipios.csv.gz",
+    )
 
 
 def main() -> None:
