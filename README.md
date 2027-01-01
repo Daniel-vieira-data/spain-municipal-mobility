@@ -17,11 +17,17 @@ You need Linux (on Windows, [WSL](https://learn.microsoft.com/en-us/windows/wsl/
 ```bash
 uv sync
 uv run pytest
+uv run python -m mobility.raw --raw-dir sample
+```
+
+That reads a [small sample of real rows](sample/README.md). For the full day:
+
+```bash
 uv run python -m mobility.download 2024-10-01
 uv run python -m mobility.raw
 ```
 
-The download is 157 MB a day. A day that is already in `data/raw` is not downloaded again, and a cut download is never kept as a finished file.
+The download is 157 MB a day. A day that is already in `data/raw` is not downloaded again, and a cut download is never kept as a finished file. The ministry's server answers 403 to GitHub's machines, so CI uses the sample and full days run on a personal computer.
 
 ## About the data
 
